@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог авторских букетов и цветочных композиций мастерской «Эдем».">
+  <title>Каталог и цены — Эдем</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .price-hero {
+      min-height: 390px; position: relative; display: flex; align-items: center;
+      color: #fff; background: #555b49 url("фон для сайта.jpg") center 48%/cover no-repeat;
+    }
+    .price-hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(23,29,21,.76), rgba(31,36,27,.28));
+    }
+    .price-hero-content { position: relative; z-index: 1; width: 73%; margin-left: 13.5%; padding: 65px 0; }
+    .price-hero .eyebrow { color: rgba(255,255,255,.75); margin-bottom: 20px; }
+    .price-hero h1 { font: 400 clamp(56px, 7vw, 88px)/.95 var(--serif); margin: 0 0 18px; }
+    .price-hero h1 em { font-weight: 400; }
+    .price-hero p:last-child { max-width: 440px; color: rgba(255,255,255,.82); font-size: 11px; line-height: 2; margin: 0; }
+    .breadcrumbs { padding: 22px 13.5%; color: var(--muted); font-size: 9px; letter-spacing: .1em; }
+    .breadcrumbs a:hover { color: var(--olive); }
+    .catalog-section { padding: 65px 13.5% 125px; }
+    .catalog-intro { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 42px; }
+    .catalog-intro h2 { font: 400 clamp(42px, 5vw, 62px)/1 var(--serif); margin: 15px 0 0; }
+    .catalog-intro h2 em { color: var(--olive); }
+    .catalog-intro > p { max-width: 280px; color: var(--muted); font-size: 10px; line-height: 2; margin: 0 0 4px; }
+    .catalog-toolbar { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0; margin-bottom: 34px; }
+    .catalog-count { color: var(--muted); font-size: 9px; letter-spacing: .1em; }
+    .filter-list { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-button { border: 1px solid transparent; background: transparent; color: var(--muted); padding: 8px 13px; font: 9px var(--sans); letter-spacing: .08em; cursor: pointer; transition: .2s; }
+    .filter-button:hover, .filter-button.active { border-color: var(--olive); color: var(--ink); }
+    .price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 22px; }
+    .price-card { min-width: 0; }
+    .price-card[hidden] { display: none; }
+    .price-card-image { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; background: #e8e6dd; }
+    .price-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .65s; }
+    .price-card-image:hover img { transform: scale(1.045); }
+    .price-card-image span { position: absolute; left: 14px; top: 13px; color: white; font: 18px var(--serif); text-shadow: 0 1px 8px #3338; }
+    .price-card-body { padding-top: 15px; }
+    .price-card-top { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
+    .price-card h3 { font: 500 25px/1.05 var(--serif); margin: 0; }
+    .price-card-price { font-size: 10px; white-space: nowrap; padding-top: 4px; }
+    .price-card-description { min-height: 38px; color: var(--muted); font-size: 9px; line-height: 1.8; margin: 8px 0 14px; }
+    .card-order { display: inline-flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--olive); padding-bottom: 5px; font-size: 8px; letter-spacing: .13em; text-transform: uppercase; }
+    .card-order span { font-size: 14px; }
+    .catalog-note { margin-top: 65px; padding: 26px 30px; background: #e9e9df; display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .catalog-note strong { display: block; font: 500 24px var(--serif); margin-bottom: 3px; }
+    .catalog-note p { color: var(--muted); font-size: 9px; margin: 0; }
+    .catalog-note a { white-space: nowrap; font-size: 9px; letter-spacing: .1em; border-bottom: 1px solid var(--olive); padding-bottom: 5px; }
+    .delivery-section { background: #f0efe8; padding: 90px 13.5%; }
+    .delivery-section h2 { font: 400 clamp(42px, 5vw, 60px)/1 var(--serif); margin: 16px 0 42px; }
+    .delivery-section h2 em { color: var(--olive); }
+    .delivery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; }
+    .delivery-item { border-top: 1px solid var(--line); padding-top: 17px; }
+    .delivery-item span { color: var(--olive); font: 20px var(--serif); }
+    .delivery-item h3 { font: 500 24px var(--serif); margin: 17px 0 8px; }
+    .delivery-item p { color: var(--muted); font-size: 10px; line-height: 2; margin: 0; }
+    @media (max-width: 1050px) {
+      .price-hero-content { margin-left: 9%; }
+      .breadcrumbs { padding-left: 9%; padding-right: 9%; }
+      .catalog-section, .delivery-section { padding-left: 9%; padding-right: 9%; }
+      .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .price-hero { min-height: 350px; background-position: 58% center; }
+      .price-hero-content { width: 88%; margin-left: 7%; padding: 55px 0; }
+      .price-hero h1 { font-size: 62px; }
+      .breadcrumbs { padding: 17px 7%; }
+      .catalog-section { padding: 48px 7% 80px; }
+      .catalog-intro { display: block; margin-bottom: 28px; }
+      .catalog-intro h2 { font-size: 49px; }
+      .catalog-intro > p { margin-top: 15px; }
+      .catalog-toolbar { display: block; }
+      .catalog-count { display: block; margin-bottom: 10px; }
+      .filter-list { gap: 4px; }
+      .filter-button { padding: 7px 9px; font-size: 8px; }
+      .price-grid { gap: 35px 12px; }
+      .price-card h3 { font-size: 20px; }
+      .price-card-top { display: block; }
+      .price-card-price { display: block; padding-top: 5px; }
+      .price-card-description { min-height: 48px; font-size: 8px; }
+      .card-order { font-size: 7px; }
+      .catalog-note { padding: 22px; display: block; }
+      .catalog-note a { display: inline-block; margin-top: 16px; }
+      .delivery-section { padding: 70px 7%; }
+      .delivery-section h2 { font-size: 48px; }
+      .delivery-grid { grid-template-columns: 1fr; gap: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="header">
+      <a class="brand" href="index.html" aria-label="Эдем — на главную">
+        <span class="brand-mark">Э</span>
+        <span class="brand-name">ЭДЕМ<span>ЦВЕТОЧНАЯ МАСТЕРСКАЯ</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <nav class="nav" aria-label="Главное меню">
+        <a class="nav-link" href="index.html">Главная</a>
+        <a class="nav-link active" href="price.html">Каталог и цены</a>
+        <a class="nav-link" href="index.html#about">О мастерской</a>
+        <a class="nav-link" href="#contacts">Контакты</a>
+      </nav>
+      <a class="header-phone" href="tel:+79991234567">+7 (999) 123-45-67</a>
+    </header>
+
+    <main>
+      <section class="price-hero">
+        <div class="price-hero-content">
+          <p class="eyebrow">ЭДЕМ · ЦВЕТОЧНАЯ МАСТЕРСКАЯ</p>
+          <h1>Каталог <em>букетов</em></h1>
+          <p>Композиции для важных слов, красивых встреч и моментов, которые хочется сохранить в памяти.</p>
+        </div>
+      </section>
+
+      <div class="breadcrumbs"><a href="index.html">ГЛАВНАЯ</a> &nbsp; / &nbsp; КАТАЛОГ И ЦЕНЫ</div>
+
+      <section class="catalog-section">
+        <div class="catalog-intro">
+          <div>
+            <div class="section-kicker">01 / НАША КОЛЛЕКЦИЯ</div>
+            <h2>Выберите <em>настроение</em></h2>
+          </div>
+          <p>Каждый букет собирается вручную. Оттенки и сорта цветов могут немного отличаться в зависимости от сезона.</p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <span class="catalog-count">7 КОМПОЗИЦИЙ</span>
+          <div class="filter-list" role="group" aria-label="Фильтр букетов">
+            <button class="filter-button active" type="button" data-filter="all">Все букеты</button>
+            <button class="filter-button" type="button" data-filter="soft">Нежные</button>
+            <button class="filter-button" type="button" data-filter="classic">Классика</button>
+            <button class="filter-button" type="button" data-filter="bright">Яркие</button>
+          </div>
+        </div>
+
+        <div class="price-grid">
+          <article class="price-card" data-category="classic">
+            <a class="price-card-image" href="tel:+79991234567"><img src="букет1.png" alt="Букет Тихая роскошь"><span>01</span></a>
+            <div class="price-card-body"><div class="price-card-top"><h3>Тихая роскошь</h3><span class="price-card-price">от 5 900 ₽</span></div><p class="price-card-description">Пионовидные розы, эвкалипт и благородная упаковка.</p><a class="card-order" href="tel:+79991234567">Заказать букет <span>↗</span></a></div>
+          </article>
+
+          <article class="price-card" data-category="soft">
+            <a class="price-card-image" href="tel:+79991234567"><img src="букет2.webp" alt="Букет Утро в саду"><span>02</span></a>
+            <div class="price-card-body"><div class="price-card-top"><h3>Утро в саду</h3><span class="price-card-price">от 4 500 ₽</span></div><p class="price-card-description">Воздушное сочетание сезонных цветов и свежей зелени.</p><a class="card-order" href="tel:+79991234567">Заказать букет <span>↗</span></a></div>
+          </article>
+
+          <article class="price-card" data-category="classic">
+            <a class="price-card-image" href="tel:+79991234567"><img src="букет3.png" alt="Букет В оттенках любви"><span>03</span></a>
+            <div class="price-card-body"><div class="price-card-top"><h3>В оттенках любви</h3><span class="price-card-price">от 6 200 ₽</span></div><p class="price-card-description">Розы и диантусы в выразительной романтичной палитре.</p><a class="card-order" href="tel:+79991234567">Заказать букет <span>↗</span></a></div>
+          </article>
+
+          <article class="price-card" data-category="bright">
+            <a class="price-card-image" href="tel:+79991234567"><img src="букет4.jfif" alt="Букет Лёгкий акцент"><span>04</span></a>
+            <div class="price-card-body"><div class="price-card-top"><h3>Лёгкий акцент</h3><span class="price-card-price">от 3 900 ₽</span></div><p class="price-card-description">Авторская сезонная композиция с характером.</p><a class="card-order" href="tel:+79991234567">Заказать букет <span>↗</span></a></div>
+          </article>
+
+          <article class="price-card" data-category="soft">
+            <a class="price-card-image" href="tel:+79991234567"><img src="букет5.jpg" alt="Букет Персиковый шёлк"><span>05</span></a>
+            <div class="price-card-body"><div class="price-card-top"><h3>Персиковый шёлк</h3><span class="price-card-price">от 5 400 ₽</span></div><p class="price-card-description">Нежные розы и маттиола в мягких персиковых оттенках.</p><a class="card-order" href="tel:+79991234567">Заказать букет <span>↗</span></a></div>
+          </article>
+
+          <article class="price-card" data-category="classic">
+            <a class="price-card-image" href="tel:+79991234567"><img src="букет6.webp" alt="Букет Белая симфония"><span>06</span></a>
+            <div class="price-card-body"><div class="price-card-top"><h3>Белая симфония</h3><span class="price-card-price">от 5 700 ₽</span></div><p class="price-card-description">Белые розы и зелень — сдержанная элегантность.</p><a class="card-order" href="tel:+79991234567">Заказать букет <span>↗</span></a></div>
+          </article>
+
+          <article class="price-card" data-category="bright">
+            <a class="price-card-image" href="tel:+79991234567"><img src="букет7.jfif" alt="Букет Особенный повод"><span>07</span></a>
+            <div class="price-card-body"><div class="price-card-top"><h3>Особенный повод</h3><span class="price-card-price">от 6 900 ₽</span></div><p class="price-card-description">Яркие сезонные цветы для большого впечатления.</p><a class="card-order" href="tel:+79991234567">Заказать букет <span>↗</span></a></div>
+          </article>
+        </div>
+
+        <div class="catalog-note">
+          <div><strong>Не нашли тот самый букет?</strong><p>Создадим индивидуальную композицию по вашим пожеланиям и бюджету.</p></div>
+          <a href="tel:+79991234567">ОБСУДИТЬ ЗАКАЗ ↗</a>
+        </div>
+      </section>
+
+      <section class="delivery-section">
+        <div class="section-kicker">02 / ПРОСТО И УДОБНО</div>
+        <h2>От мастерской<br><em>до ваших рук.</em></h2>
+        <div class="delivery-grid">
+          <article class="delivery-item"><span>01</span><h3>Выберите букет</h3><p>Позвоните нам или расскажите, какой букет вы хотите. Поможем подобрать цветы и оформление.</p></article>
+          <article class="delivery-item"><span>02</span><h3>Согласуем детали</h3><p>Уточним состав, бюджет, адрес и удобное время. По желанию добавим открытку с вашим текстом.</p></article>
+          <article class="delivery-item"><span>03</span><h3>Доставим с заботой</h3><p>Аккуратно упакуем композицию и передадим её вам или получателю в согласованное время.</p></article>
+        </div>
+      </section>
+
+      <section class="order-banner">
+        <div class="order-banner-content">
+          <p class="eyebrow">ИНДИВИДУАЛЬНЫЙ ЗАКАЗ</p>
+          <h2>У каждого чувства<br><em>свой цвет.</em></h2>
+          <a class="button button-light" href="tel:+79991234567">Обсудить букет <span>↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="contacts">
+      <div class="footer-top">
+        <a class="brand footer-brand" href="index.html"><span class="brand-mark">Э</span><span class="brand-name">ЭДЕМ<span>ЦВЕТОЧНАЯ МАСТЕРСКАЯ</span></span></a>
+        <p class="footer-motto">Цветы, в которых<br><em>живут чувства.</em></p>
+        <div class="footer-contact"><span class="footer-label">ЗАКАЗЫ И КОНСУЛЬТАЦИИ</span><a href="tel:+79991234567">+7 (999) 123-45-67</a><a href="mailto:hello@eden-flowers.ru">hello@eden-flowers.ru</a></div>
+        <div class="footer-contact"><span class="footer-label">МЫ ОТКРЫТЫ</span><p>Ежедневно<br>09:00 — 21:00</p><p>г. Ваш город, ул. Цветочная, 12</p></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 ЭДЕМ. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</span><a href="index.html">НА ГЛАВНУЮ ↗</a><span>СОЗДАНО С ЛЮБОВЬЮ К ЦВЕТАМ</span></div>
+    </footer>
+  </div>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav');
+    menuButton.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('is-open');
+      menuButton.classList.toggle('is-open', isOpen);
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('is-open');
+      menuButton.classList.remove('is-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }));
+
+    const filterButtons = document.querySelectorAll('.filter-button');
+    const cards = document.querySelectorAll('.price-card');
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        filterButtons.forEach(item => item.classList.toggle('active', item === button));
+        cards.forEach(card => {
+          card.hidden = filter !== 'all' && card.dataset.category !== filter;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
