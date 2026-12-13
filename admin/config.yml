@@ -11,14 +11,13 @@ collections:
   format: json
   files:
   - name: bouquets
-    label: Букеты (ровно 7)
+    label: Букеты
     file: content/bouquets.json
     fields:
     - name: bouquets
       label: Букеты
       widget: list
-      min: 7
-      max: 7
+      min: 0
       fields:
       - name: name
         label: Название

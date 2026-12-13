@@ -3,9 +3,37 @@ const get=async name=>{const r=await fetch('content/'+name+'.json');if(!r.ok)thr
 const safeImage=s=>typeof s==='string' && !/^(?:[a-z]+:|\/\/)/i.test(s) && !s.includes('..') ? s : null;
 const page=location.pathname.endsWith('price.html')?'price':'index';
 const [bd,c,t,s]=await Promise.all(['bouquets','contacts',page,'style'].map(get));
-const cards=[...document.querySelectorAll('.bouquet-card,.price-card')];
-if(!Array.isArray(bd.bouquets)||bd.bouquets.length!==7)throw Error('Expected seven bouquets');
-cards.forEach((card,i)=>{const b=bd.bouquets[i];card.querySelector('h3').textContent=b.name;const img=card.querySelector('img');if(safeImage(b.image))img.src=b.image;img.alt=b.name;const p=card.querySelector('.bouquet-info p,.price-card-description');p.textContent=page==='price'?b.description:b.summary;card.querySelector('.bouquet-info > span,.price-card-price').textContent='от '+Number(b.price).toLocaleString('ru-RU')+' ₽';if(page==='price')card.dataset.category=b.category;else card.querySelector('.bouquet-image').setAttribute('aria-label','Посмотреть букет «'+b.name+'»');});
+const grid=document.querySelector(page==='price'?'.price-grid':'.bouquet-grid');
+if(!grid||!Array.isArray(bd.bouquets))throw Error('Invalid bouquet data');
+const template=grid.querySelector('article').cloneNode(true);
+const fragment=document.createDocumentFragment();
+bd.bouquets.forEach((b,i)=>{
+ const card=template.cloneNode(true);
+ if(page==='index'){
+  card.className='bouquet-card';
+  if(i===0)card.classList.add('bouquet-large');
+  else if(i===bd.bouquets.length-1 && i%2===0)card.classList.add('bouquet-last');
+  else if(i%2===1)card.classList.add(i%4===3?'bouquet-offset-small':'bouquet-offset');
+ }
+ card.querySelector('h3').textContent=b.name;
+ const img=card.querySelector('img');
+ if(safeImage(b.image))img.src=b.image;else img.removeAttribute('src');
+ img.alt=b.name;
+ card.querySelector(page==='price'?'.price-card-image > span':'.image-number').textContent=String(i+1).padStart(2,'0');
+ card.querySelector('.bouquet-info p,.price-card-description').textContent=page==='price'?b.description:b.summary;
+ card.querySelector('.bouquet-info > span,.price-card-price').textContent='от '+Number(b.price).toLocaleString('ru-RU')+' ₽';
+ if(page==='price')card.dataset.category=b.category;
+ else card.querySelector('.bouquet-image').setAttribute('aria-label','Посмотреть букет «'+b.name+'»');
+ fragment.append(card);
+});
+if(!bd.bouquets.length){const p=document.createElement('p');p.textContent='Ассортимент обновляется. Свяжитесь с нами для индивидуального заказа.';fragment.append(p);}
+grid.replaceChildren(fragment);
+if(page==='price'){
+ const buttons=document.querySelectorAll('.filter-button');
+ const apply=button=>{buttons.forEach(b=>b.classList.toggle('active',b===button));grid.querySelectorAll('.price-card').forEach(card=>{card.hidden=button.dataset.filter!=='all'&&card.dataset.category!==button.dataset.filter;});};
+ buttons.forEach(button=>button.addEventListener('click',()=>apply(button)));
+ const selected=document.querySelector('.filter-button.active');if(selected)apply(selected);
+}
 document.querySelectorAll('a[href^="tel:"]').forEach(a=>{a.href='tel:'+c.phone.replace(/[^+0-9]/g,'');if(a.classList.contains('header-phone')||a.closest('.footer-contact'))a.textContent=c.phone});
 document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+c.email;a.textContent=c.email});
 const ps=document.querySelectorAll('.footer-contact p');if(ps.length===2){ps[0].replaceChildren(document.createTextNode(c.hours),document.createElement('br'),document.createTextNode(c.time));ps[1].textContent=c.address;}
@@ -15,5 +43,5 @@ if(s.font==='classic'){document.documentElement.style.setProperty('--serif','Geo
 if(s.font==='modern'){document.documentElement.style.setProperty('--serif','Arial, sans-serif');document.documentElement.style.setProperty('--sans','Arial, sans-serif');}
 document.querySelectorAll('.bouquet-image,.price-card-image').forEach(e=>{if(['1 / 1','4 / 5','3 / 2'].includes(s.ratio))e.style.aspectRatio=s.ratio;if(Number(s.size)>=50&&Number(s.size)<=100){e.style.width=s.size+'%';e.style.marginInline='auto';}});
 if(['left','center','right'].includes(s.align))document.querySelectorAll('.bouquet-info,.price-card-body').forEach(e=>{e.style.textAlign=s.align;if(e.classList.contains('bouquet-info'))e.style.display='block';});
-const active=document.querySelector('.filter-button.active');if(active)active.click();
+
 })().catch(e=>console.warn('Эдем: сохранено исходное оформление',e));
