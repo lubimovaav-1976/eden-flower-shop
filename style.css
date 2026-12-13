@@ -173,3 +173,5 @@ h1 em, h2 em, .promise-quote em, .footer-motto em { font-weight: 400; }
   .bouquet-info h3 { font-size: 17px; }
   .footer-top { grid-template-columns: 1fr; }
 }
+
+.price-card[hidden]{display:none!important}

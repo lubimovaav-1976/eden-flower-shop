@@ -1,0 +1,281 @@
+backend:
+  name: github
+  repo: lubimovaav-1976/eden-flower-shop
+  branch: main
+media_folder: images/uploads
+public_folder: /images/uploads
+locale: ru
+collections:
+- name: content
+  label: Изменение контента
+  format: json
+  files:
+  - name: bouquets
+    label: Букеты (ровно 7)
+    file: content/bouquets.json
+    fields:
+    - name: bouquets
+      label: Букеты
+      widget: list
+      min: 7
+      max: 7
+      fields:
+      - name: name
+        label: Название
+        widget: string
+      - name: price
+        label: Цена
+        widget: number
+        value_type: int
+        min: 0
+      - name: image
+        label: Фото
+        widget: image
+      - name: category
+        label: Категория
+        widget: select
+        options:
+        - classic
+        - soft
+        - bright
+      - name: summary
+        label: Краткий состав
+        widget: string
+      - name: description
+        label: Описание
+        widget: text
+  - name: contacts
+    label: Контакты
+    file: content/contacts.json
+    fields:
+    - name: phone
+      label: Телефон
+      widget: string
+    - name: email
+      label: Почта
+      widget: string
+    - name: address
+      label: Адрес
+      widget: string
+    - name: hours
+      label: Дни работы
+      widget: string
+    - name: time
+      label: Время работы
+      widget: string
+  - label: Главная
+    name: index
+    file: content/index.json
+    fields:
+    - label: ЦВЕТОЧНАЯ МАСТЕРСКАЯ · С 2014 ГОДА
+      name: t1
+      widget: string
+    - label: Красота —
+      name: t2
+      widget: string
+    - label: в каждом мгновении
+      name: t3
+      widget: string
+    - label: Создаём букеты, которые становятся частью ваших самых тёплых воспоминаний.
+      name: t4
+      widget: string
+    - label: 01 / О МАСТЕРСКОЙ
+      name: t5
+      widget: string
+    - label: Цветы — это
+      name: t6
+      widget: string
+    - label: язык чувств.
+      name: t7
+      widget: string
+    - label: В «Эдеме» мы верим, что у каждого важного момента должен быть свой букет.
+      name: t8
+      widget: string
+    - label: 'Мы бережно отбираем цветы у проверенных поставщиков, сочетаем оттенки
+        и фактуры '
+      name: t9
+      widget: string
+    - label: 02 / ИЗБРАННОЕ
+      name: t10
+      widget: string
+    - label: 'Цветочные '
+      name: t11
+      widget: string
+    - label: истории
+      name: t12
+      widget: string
+    - label: 03 / НАША ФИЛОСОФИЯ
+      name: t13
+      widget: string
+    - label: «Не просто дарим цветы.
+      name: t14
+      widget: string
+    - label: Помогаем сказать главное.
+      name: t15
+      widget: string
+    - label: »
+      name: t16
+      widget: string
+    - label: 04 / ПОЧЕМУ ЭДЕМ
+      name: t17
+      widget: string
+    - label: Свежесть
+      name: t18
+      widget: string
+    - label: каждый день
+      name: t19
+      widget: string
+    - label: Получаем цветы небольшими партиями и тщательно проверяем каждый стебель.
+      name: t20
+      widget: string
+    - label: Авторский
+      name: t21
+      widget: string
+    - label: подход
+      name: t22
+      widget: string
+    - label: Не повторяем шаблоны — подбираем композицию под настроение и повод.
+      name: t23
+      widget: string
+    - label: Бережная
+      name: t24
+      widget: string
+    - label: доставка
+      name: t25
+      widget: string
+    - label: Привезём букет вовремя и в идеальном состоянии — с открыткой по желанию.
+      name: t26
+      widget: string
+    - label: ВАШ ОСОБЕННЫЙ МОМЕНТ НАЧИНАЕТСЯ ЗДЕСЬ
+      name: t27
+      widget: string
+    - label: Пусть цветы
+      name: t28
+      widget: string
+    - label: скажут за вас.
+      name: t29
+      widget: string
+    - label: Цветы, в которых
+      name: t30
+      widget: string
+    - label: живут чувства.
+      name: t31
+      widget: string
+  - label: Каталог
+    name: price
+    file: content/price.json
+    fields:
+    - label: ЭДЕМ · ЦВЕТОЧНАЯ МАСТЕРСКАЯ
+      name: t1
+      widget: string
+    - label: 'Каталог '
+      name: t2
+      widget: string
+    - label: букетов
+      name: t3
+      widget: string
+    - label: Композиции для важных слов, красивых встреч и моментов, которые хочется
+        сохранит
+      name: t4
+      widget: string
+    - label: 01 / НАША КОЛЛЕКЦИЯ
+      name: t5
+      widget: string
+    - label: 'Выберите '
+      name: t6
+      widget: string
+    - label: настроение
+      name: t7
+      widget: string
+    - label: Каждый букет собирается вручную. Оттенки и сорта цветов могут немного
+        отличаться
+      name: t8
+      widget: string
+    - label: Создадим индивидуальную композицию по вашим пожеланиям и бюджету.
+      name: t9
+      widget: string
+    - label: 02 / ПРОСТО И УДОБНО
+      name: t10
+      widget: string
+    - label: От мастерской
+      name: t11
+      widget: string
+    - label: до ваших рук.
+      name: t12
+      widget: string
+    - label: Выберите букет
+      name: t13
+      widget: string
+    - label: Позвоните нам или расскажите, какой букет вы хотите. Поможем подобрать
+        цветы и о
+      name: t14
+      widget: string
+    - label: Согласуем детали
+      name: t15
+      widget: string
+    - label: Уточним состав, бюджет, адрес и удобное время. По желанию добавим открытку
+        с ваш
+      name: t16
+      widget: string
+    - label: Доставим с заботой
+      name: t17
+      widget: string
+    - label: Аккуратно упакуем композицию и передадим её вам или получателю в согласованное
+        в
+      name: t18
+      widget: string
+    - label: ИНДИВИДУАЛЬНЫЙ ЗАКАЗ
+      name: t19
+      widget: string
+    - label: У каждого чувства
+      name: t20
+      widget: string
+    - label: свой цвет.
+      name: t21
+      widget: string
+    - label: Цветы, в которых
+      name: t22
+      widget: string
+    - label: живут чувства.
+      name: t23
+      widget: string
+- name: style
+  label: Изменение стиля
+  format: json
+  files:
+  - name: style
+    label: Оформление
+    file: content/style.json
+    fields:
+    - name: background
+      label: Фон
+      widget: image
+    - name: font
+      label: Шрифт
+      widget: select
+      options:
+      - original
+      - classic
+      - modern
+    - name: ratio
+      label: Пропорции фото
+      widget: select
+      options:
+      - original
+      - 1 / 1
+      - 4 / 5
+      - 3 / 2
+    - name: align
+      label: Подписи
+      widget: select
+      options:
+      - original
+      - left
+      - center
+      - right
+    - name: size
+      label: Ширина фото (%)
+      widget: number
+      min: 50
+      max: 100
+      value_type: int
