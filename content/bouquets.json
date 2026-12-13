@@ -55,6 +55,14 @@
       "category": "bright",
       "summary": "Яркие сезонные цветы",
       "description": "Яркие сезонные цветы для большого впечатления."
+    },
+    {
+      "name": "Нежность",
+      "price": 3495,
+      "image": "/images/uploads/buket-iz-polevyh-romashek.jpg",
+      "category": "soft",
+      "summary": "Нежный моно-букет ромашек",
+      "description": "Нежный и роскошный букет ромашек"
     }
   ]
 }
