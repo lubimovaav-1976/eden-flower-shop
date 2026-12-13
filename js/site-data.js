@@ -1,7 +1,7 @@
 (async()=>{
-const get=async name=>{const r=await fetch('content/'+name+'.json');if(!r.ok)throw Error(name);return r.json()};
+const get=async name=>{const r=await fetch('content/'+name+'.json',{cache:'no-cache'});if(!r.ok)throw Error(name);return r.json()};
 const safeImage=s=>typeof s==='string' && !/^(?:[a-z]+:|\/\/)/i.test(s) && !s.includes('..') ? s : null;
-const page=location.pathname.endsWith('price.html')?'price':'index';
+const page=document.querySelector('.price-grid') !== null?'price':'index';
 const [bd,c,t,s]=await Promise.all(['bouquets','contacts',page,'style'].map(get));
 const grid=document.querySelector(page==='price'?'.price-grid':'.bouquet-grid');
 if(!grid||!Array.isArray(bd.bouquets))throw Error('Invalid bouquet data');
@@ -30,6 +30,8 @@ if(!bd.bouquets.length){const p=document.createElement('p');p.textContent='Ас�
 grid.replaceChildren(fragment);
 if(page==='price'){
  const buttons=document.querySelectorAll('.filter-button');
+ const count=document.querySelector('.catalog-count');
+ if(count) count.textContent='КОМПОЗИЦИЙ: '+bd.bouquets.length;
  const apply=button=>{buttons.forEach(b=>b.classList.toggle('active',b===button));grid.querySelectorAll('.price-card').forEach(card=>{card.hidden=button.dataset.filter!=='all'&&card.dataset.category!==button.dataset.filter;});};
  buttons.forEach(button=>button.addEventListener('click',()=>apply(button)));
  const selected=document.querySelector('.filter-button.active');if(selected)apply(selected);

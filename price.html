@@ -215,17 +215,6 @@
       menuButton.setAttribute('aria-expanded', 'false');
     }));
 
-    const filterButtons = document.querySelectorAll('.filter-button');
-    const cards = document.querySelectorAll('.price-card');
-    filterButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        const filter = button.dataset.filter;
-        filterButtons.forEach(item => item.classList.toggle('active', item === button));
-        cards.forEach(card => {
-          card.hidden = filter !== 'all' && card.dataset.category !== filter;
-        });
-      });
-    });
   </script>
-<script defer="True" src="js/site-data.js"></script></body>
+<script defer src="js/site-data.js?v=3"></script></body>
 </html>
